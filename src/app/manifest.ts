@@ -19,5 +19,6 @@ export default function manifest(): MetadataRoute.Manifest {
       enctype: 'multipart/form-data',
       params: { files: [{ name: 'screenshots', accept: ['image/*'] }] },
     },
-  } as MetadataRoute.Manifest & { share_target?: unknown };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any;
 }
