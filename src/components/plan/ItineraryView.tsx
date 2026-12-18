@@ -102,7 +102,7 @@ export function ItineraryView({ plan, onReOptimize, isRegenerating }: Props) {
               isActive={idx === activeIdx && !doneIds.has(step.id)}
               isDone={doneIds.has(step.id)}
               onMarkDone={() => {
-                setDoneIds((prev) => new Set([...prev, step.id]));
+                setDoneIds((prev) => new Set(Array.from(prev).concat(step.id)));
                 // Advance active to next undone step
                 const next = plan.steps.findIndex((s, i) => i > idx && !doneIds.has(s.id));
                 if (next >= 0) setActiveIdx(next);
